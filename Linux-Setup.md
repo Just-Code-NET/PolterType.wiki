@@ -13,13 +13,35 @@ The Wayland backend reads keyboards via **evdev** and types via
 **uinput**, which needs device access:
 
 ```bash
-./scripts/setup-linux.sh   # from the repo, or see what it does below
+# The AppImage carries the script; PolterType's own error message
+# names the path it is running from.
+bash /path/to/mounted-appimage/usr/share/poltertype/scripts/setup-linux.sh
 ```
 
 The script adds you to the `input` group and installs a udev rule for
 `/dev/uinput`. **Log out and back in** afterwards — group membership
 is granted at login. Half-applied state (group added, session old) is
-the most common "it doesn't work" cause.
+the most common "it doesn't work" cause; since 0.17.4 the script
+checks its own work and tells you which half is missing instead of
+printing "Done".
+
+### NixOS
+
+Nothing above can be applied imperatively there — `/etc/udev/rules.d`
+is a read-only symlink into the Nix store, and a group added with
+`usermod` is dropped by the next rebuild. The script recognises NixOS
+and writes the declarative equivalent instead: it drops
+`/etc/nixos/poltertype.nix` (uinput, the two groups, and
+`programs.appimage.binfmt` — without which NixOS cannot exec the
+AppImage at all), adds one line to your `imports`, keeps a backup of
+`configuration.nix`, and stages the new file with `git` so a
+flake-based rebuild can see it. Then it is over to you:
+
+```bash
+sudo nixos-rebuild switch   # and log out and back in
+```
+
+Re-run the script afterwards and every line should read ✓.
 
 Layout switching is implemented for: Hyprland, KDE Plasma, GSettings
 DEs (GNOME / Ubuntu Unity / Cinnamon / Budgie / Pantheon / MATE),
@@ -37,6 +59,22 @@ extremely fast typing straight through a correction.
 To get the stronger behaviour back under keyd, exclude PolterType's
 virtual device in your keyd config — the exact one-liner is in
 [docs/PERMISSIONS.md](https://github.com/Just-Code-NET/PolterType/blob/main/docs/PERMISSIONS.md).
+
+## Starting at login
+
+"Start automatically when I sign in" installs a **systemd user
+service** wanted by `graphical-session.target`. GNOME, KDE, Xfce and
+anything launched through `uwsm` reach that target on their own and
+need nothing.
+
+A bare **Hyprland / Sway / river** session reaches neither that target
+nor `~/.config/autostart`, so autostart needs one five-line wiring,
+once — a session target of your own that pulls in the standard one,
+started from your compositor config after the environment is
+published. The recipe is in
+[docs/PERMISSIONS.md](https://github.com/Just-Code-NET/PolterType/blob/main/docs/PERMISSIONS.md#autostart-on-a-bare-compositor),
+and PolterType writes a line in the log when it installs the unit into
+a session that will never reach it.
 
 ## What renders where
 

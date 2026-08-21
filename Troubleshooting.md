@@ -5,11 +5,15 @@
 1. **Paused?** Check the tray menu — `Ctrl+Shift+Space`
    (`Ctrl+Shift+P` on macOS) toggles pause, and it is easy to hit by
    accident.
-2. **Hooks failed to start?** A **⚠ Setup Guide** entry at the top of
-   the tray menu means the keyboard hooks couldn't start — on Linux
-   that is almost always evdev permissions
-   ([[Linux-Setup]] — did you re-login after the setup script?), on
-   macOS a denied permission ([[macOS-Setup]]).
+2. **Something didn't come up?** A **⚠ …unavailable — Setup…** entry
+   at the top of the tray menu says which half: *Keyboard hooks* means
+   nothing is being read — on Linux that is almost always evdev
+   permissions ([[Linux-Setup]] — did you re-login after the setup
+   script?), on macOS a denied permission ([[macOS-Setup]]). *Layout
+   switching* means the reverse: your typing is read, the wrong-layout
+   word is spotted, and there is no way to change the layout, so
+   nothing is touched. Both entries open the Setup pane, which probes
+   this machine and says what is missing.
 3. **Word too short?** Words under 3 letters never trigger a decision
    by default (`[engine] min_word_length`).
 4. **In your editor/terminal?** That's the identifier guard doing its
@@ -43,6 +47,26 @@ GNOME/KDE Wayland, macOS and Windows have no overlay backend yet
 engine side still works everywhere (the accept chord functions), and
 apps started before PolterType may need a restart before caret
 anchoring works (AT-SPI activates on launch).
+
+## It doesn't start when I log in
+
+Check what the toggle actually installed — on Linux it is a systemd
+user service:
+
+```bash
+systemctl --user status dev.opensource.poltertype.service
+```
+
+*Inactive, never started* on a bare Hyprland/Sway session is the
+common one: the unit hangs off `graphical-session.target`, which those
+sessions do not reach on their own. [[Linux-Setup]] has the one-time
+wiring.
+
+*Failed* with an exit code is worth a bug report with the journal
+attached (`journalctl --user -u dev.opensource.poltertype.service -b`).
+Starting before the session was ready used to be fatal — up to 0.17.5
+a compositor that had not published its environment yet meant a clean
+exit and no tray icon at all.
 
 ## Where are the logs?
 

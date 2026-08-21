@@ -2,7 +2,7 @@
 
 Builds are published on the
 [Releases page](https://github.com/Just-Code-NET/PolterType/releases).
-Each release ships three installers (plus `latest.json`, which the
+Each release ships four installers (plus `latest.json`, which the
 in-app updater polls — you never download that one by hand).
 
 > **The installers are currently unsigned.** That is why Windows
@@ -31,12 +31,21 @@ Validated on real hardware on macOS 15 (Intel); Apple Silicon runs the
 same universal binary but has not been validated end-to-end yet —
 [reports welcome](https://github.com/Just-Code-NET/PolterType/issues/3).
 
-## Linux (x86_64)
+## Linux (x86_64 and aarch64)
 
-1. Download `poltertype-<ver>-x86_64.AppImage`.
+1. Download `poltertype-<ver>-x86_64.AppImage`, or
+   `poltertype-<ver>-aarch64.AppImage` for ARM64 (Raspberry Pi 5,
+   Asahi, ARM laptops and servers — built natively, not
+   cross-compiled).
 2. `chmod +x` and run. Per-user, no system install.
 3. **Wayland needs a one-time setup script** (evdev/uinput access);
    X11 needs nothing at all — see [[Linux-Setup]].
+
+> **NixOS** cannot exec a generic AppImage at all — there is no
+> `/lib64/ld-linux-x86-64.so.2` — so step 2 fails with "Could not
+> start dynamically linked executable" before anything of ours runs.
+> One setting fixes it, and the setup script writes it for you: see
+> [[Linux-Setup]].
 
 ## Staying up to date
 

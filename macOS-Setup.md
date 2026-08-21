@@ -8,7 +8,8 @@ run:
 
 Both live in **System Settings → Privacy & Security**. If you denied a
 prompt, toggle `poltertype.app` on there and restart the app. If the
-hooks fail to start, the tray shows a **⚠ Setup Guide** entry pointing
+hooks fail to start, the tray shows a **⚠ Keyboard hooks unavailable
+— Setup…** entry pointing
 at the docs.
 
 ## Gatekeeper on first launch
