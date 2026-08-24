@@ -43,9 +43,27 @@ sudo nixos-rebuild switch   # and log out and back in
 
 Re-run the script afterwards and every line should read ✓.
 
-Layout switching is implemented for: Hyprland, KDE Plasma, GSettings
-DEs (GNOME / Ubuntu Unity / Cinnamon / Budgie / Pantheon / MATE),
-IBus, and Fcitx5.
+## Which desktops can switch the layout
+
+Measured session by session, not inferred from what a desktop ships.
+
+| Works | Notes |
+|---|---|
+| Hyprland, KDE Plasma, GNOME, sway | Wayland |
+| Xfce, LXQt, Cinnamon, icewm, openbox, fluxbox | X11 |
+
+| Does not | Why |
+|---|---|
+| MATE | its settings daemon owns the xkb group and reports it inconsistently |
+| labwc, Budgie (Wayland), Xfce (Wayland) | wlroots: no runtime layout API |
+| niri, river | have an API; no backend yet |
+
+Where PolterType cannot switch, it says so at startup and leaves your
+text alone rather than retyping it unchanged.
+
+IBus and Fcitx5 are used only when the session actually names one as
+its input method (`XMODIFIERS=@im=fcitx`); a daemon merely running for
+CJK input is ignored.
 
 ## Running behind keyd / kanata / kmonad
 
@@ -78,10 +96,10 @@ a session that will never reach it.
 
 ## What renders where
 
-- The **spelling-suggestions tooltip** currently draws on
-  wlroots compositors (Hyprland, Sway — layer-shell) and X11.
-  On GNOME/KDE Wayland the engine still works but the tooltip has no
-  surface to draw on yet
+- The **spelling-suggestions tooltip** probes layer-shell, then X11,
+  then gives up — so it draws on wlroots compositors and KWin
+  directly, and on GNOME Wayland through XWayland. A Wayland session
+  with neither is the remaining gap
   ([help wanted](https://github.com/Just-Code-NET/PolterType/issues/6)).
 - **Per-app features** (skip list, per-app wordlist profiles, `apps =`
   scoping on smart commands) need a focus tracker, which exists on

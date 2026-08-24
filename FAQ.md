@@ -29,12 +29,13 @@ skip list ([[Configuration-Cookbook]]).
 
 ### Does it work on Wayland?
 
-Yes — properly, via evdev/uinput, with layout switching implemented
-for Hyprland, KDE, the GSettings family, IBus and Fcitx5. A one-time
-setup script grants device access ([[Linux-Setup]]). Some *extras*
-are compositor-dependent: the suggestions tooltip renders on
-wlroots compositors; per-app features need the focus tracker
-(Hyprland/X11/Windows today).
+Yes — via evdev/uinput. Layout switching works on Hyprland, KDE
+Plasma, GNOME and sway. labwc exposes no way to change the layout at
+all — and Budgie's and Xfce's Wayland sessions are labwc — so there
+PolterType reports that rather than pretending. A one-time setup script grants
+device access, and [[Linux-Setup]] has the full table. Some *extras*
+are compositor-dependent: the tooltip needs layer-shell or XWayland;
+per-app features need the focus tracker (Hyprland/X11/Windows today).
 
 ### What languages are supported?
 
