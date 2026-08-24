@@ -50,7 +50,7 @@ Measured session by session, not inferred from what a desktop ships.
 | Works | Notes |
 |---|---|
 | Hyprland, KDE Plasma, GNOME, sway | Wayland |
-| Xfce, LXQt, Cinnamon, icewm, openbox, fluxbox | X11 |
+| Xfce, LXQt, Cinnamon, i3, icewm, openbox, fluxbox | X11 |
 
 | Does not | Why |
 |---|---|
