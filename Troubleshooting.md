@@ -22,14 +22,11 @@
    (`Ctrl+Shift+Backspace`; `Ctrl+Shift+F9` on Wayland) — it ignores
    every filter.
 
-## The log says it can't switch the layout here
+## My desktop is not supported
 
-Some desktops expose no way to change the layout from outside — labwc
-(and therefore Budgie's and Xfce's Wayland sessions), and MATE, whose
-xkb state does not track what the keyboard actually produces.
-PolterType says so at startup and leaves your text alone rather than
-deleting a word and retyping it identically. The X11 session of the
-same desktop works — table in [[Linux-Setup]].
+labwc — and with it Budgie's and Xfce's Wayland sessions — and MATE
+cannot switch the layout. PolterType says so at startup and leaves the
+word alone. Their X11 sessions work; table in [[Linux-Setup]].
 
 ## A specific word won't switch
 
@@ -50,13 +47,11 @@ Windows/macOS equivalents are tracked in
 
 ## The suggestions tooltip never appears
 
-It is Linux-only ([#6](https://github.com/Just-Code-NET/PolterType/issues/6)):
-the popup probes layer-shell, then X11, then gives up. That covers
-wlroots compositors and KWin directly, and GNOME Wayland through
-XWayland; macOS and Windows have no backend. The engine side still
-works everywhere (the accept chord functions), and
-apps started before PolterType may need a restart before caret
-anchoring works (AT-SPI activates on launch).
+Linux only ([#6](https://github.com/Just-Code-NET/PolterType/issues/6)):
+it needs layer-shell (wlroots, KWin) or X11, which includes XWayland
+under GNOME. macOS and Windows have no backend — the accept chord
+still works. Apps started before PolterType may need a restart for
+caret anchoring (AT-SPI activates on launch).
 
 ## It doesn't start when I log in
 

@@ -58,12 +58,12 @@ Measured session by session, not inferred from what a desktop ships.
 | labwc, Budgie (Wayland), Xfce (Wayland) | wlroots: no runtime layout API |
 | niri, river | have an API; no backend yet |
 
-Where PolterType cannot switch, it says so at startup and leaves your
-text alone rather than retyping it unchanged.
+Where it cannot switch, PolterType says so at startup and leaves the
+word alone.
 
-IBus and Fcitx5 are used only when the session actually names one as
-its input method (`XMODIFIERS=@im=fcitx`); a daemon merely running for
-CJK input is ignored.
+IBus and Fcitx5 are used only when the session names one as its input
+method (`XMODIFIERS=@im=fcitx`); a daemon merely running for CJK input
+is ignored.
 
 ## Running behind keyd / kanata / kmonad
 
