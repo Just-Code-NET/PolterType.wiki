@@ -61,6 +61,15 @@ Measured session by session, not inferred from what a desktop ships.
 Where it cannot switch, PolterType says so at startup and leaves the
 word alone.
 
+> **On 0.20.x and earlier, a machine that had ever run GNOME could stop
+> correcting in the other desktops on it.** GNOME keeps its layout list
+> in `dconf`, a file in your home directory, and it outlives the session
+> that wrote it — so i3, fluxbox, icewm, LXQt, openbox and Xfce/X11 all
+> picked the gsettings mechanism, wrote a setting nothing there acts on,
+> and declined every correction with *"the desktop put the layout back
+> before we could type"* in the log. Fixed in 0.21.0; if you are on an
+> older build and see that line, upgrading is the fix.
+
 IBus and Fcitx5 are used only when the session names one as its input
 method (`XMODIFIERS=@im=fcitx`); a daemon merely running for CJK input
 is ignored.

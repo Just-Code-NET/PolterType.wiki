@@ -58,3 +58,8 @@ Open source, cross-platform (including Linux/Wayland and macOS), no
 telemetry, and no account with anyone. The trade-off: it is a young
 project by a small team — the honest per-platform status always lives
 in the [README](https://github.com/Just-Code-NET/PolterType#platforms).
+
+Since 0.21.0 the fix gesture can be the one your hands already know:
+bind the force-switch to `Shift+Shift` (two taps) or to two modifiers
+held together — see [[Configuration-Cookbook]]. Converting a *selection*
+is not implemented yet.

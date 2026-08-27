@@ -99,3 +99,29 @@ enabled = false   # or tune timeout / candidate count — see the Suggestions pa
 Both rebindable on the Hotkeys pane; the platform substitutions apply
 only while you are on the default, and the README explains why each
 exists.
+
+### Modifiers on their own (0.21.0+)
+
+Either hotkey can be bound to modifiers alone — the Punto Switcher /
+Caramba gesture:
+
+| Binding | Gesture |
+|---|---|
+| `Shift+Shift` | Tap Shift twice |
+| `Ctrl+Shift`, `Alt+Shift`, … | Hold two modifiers together, then let go |
+
+```toml
+[hotkeys]
+manual_switch_last = "Shift+Shift"
+```
+
+They fire when the keys come **back up**, and only if nothing else was
+pressed while they were down — so `Ctrl+C`, `Ctrl+Shift+V` and typing
+capitals are left alone. A tap has to be a tap, too: hold longer than
+half a second and nothing happens.
+
+A *single* modifier on its own is not offered. PolterType does not see
+mouse buttons on Windows and macOS, so a bare `Shift` binding would
+fire on every Shift+click. Caps Lock is out for a related reason: it is
+observed rather than consumed, so binding it would flip the lock as
+well as switch the word.
