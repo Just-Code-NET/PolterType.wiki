@@ -1,4 +1,4 @@
-# PolterType
+# <img src="https://raw.githubusercontent.com/Just-Code-NET/PolterType/main/docs/icon.png" width="32" height="32" align="absmiddle" alt=""> PolterType
 
 **Cross-platform automatic keyboard layout switcher.** Lives in the
 system tray, detects when you start typing in the wrong layout,

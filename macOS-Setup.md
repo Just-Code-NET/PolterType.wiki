@@ -32,13 +32,16 @@ written.
 
 ## Honest status
 
-- Validated end-to-end on **macOS 15, Intel** hardware: listener,
-  layout switching, corrections — including the PC ("Win")
-  input-source variants (`RussianWin`, `UkrainianWin`, `ABC`).
-- **Apple Silicon**: same universal binary, not yet validated by a
-  human — [testing checklist here](https://github.com/Just-Code-NET/PolterType/issues/3).
-- The self-updater's `.app`-bundle swap has never run on real
-  hardware — treat macOS self-updating as untested rather than broken.
-- The per-app skip list and profiles do nothing on macOS yet (no
-  focus tracker), and the suggestions tooltip has no overlay backend
-  there.
+- Validated end-to-end on **macOS 15, Intel**: listener, layout
+  switching, corrections — including the PC ("Win") input-source
+  variants (`RussianWin`, `UkrainianWin`, `ABC`).
+- **Apple Silicon**: reported at 0.19.0 on an M1 Pro (macOS 26) —
+  first launch, detection, corrections, the force-switch hotkey and
+  the self-update, the `.app`-bundle swap included
+  ([#3](https://github.com/Just-Code-NET/PolterType/issues/3)).
+- The focus tracker and the suggestions tooltip both landed in
+  0.15.0, so the per-app skip list, wordlist profiles and the tooltip
+  all work here.
+- **Still unmeasured:** a correction typed under a *held* modifier —
+  the ⌘⌫ case. If something looks wrong there, please say so in
+  [#3](https://github.com/Just-Code-NET/PolterType/issues/3).

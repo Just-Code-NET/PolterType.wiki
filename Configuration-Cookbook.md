@@ -2,8 +2,9 @@
 
 Two ways to configure, always in sync:
 
-1. **Tray → "Settings…"** — a native GUI with seven panes (Languages,
-   Hotkeys, Commands, Wordlists, General, Exceptions, About).
+1. **Tray → "Settings…"** — a native GUI with ten panes: Setup,
+   Languages, Hotkeys, Commands, Wordlists, General, Exceptions,
+   Suggestions, Plugins, About.
 2. **Tray → "Edit config.toml…"** — the raw file, for anything the GUI
    doesn't expose yet:
    - Windows: `%APPDATA%\opensource\poltertype\config\config.toml`

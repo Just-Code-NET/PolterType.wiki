@@ -6,11 +6,11 @@ PolterType has to see keystrokes to do its job — that is the category.
 What makes it trustworthy is verifiable: it is fully open source
 (MIT); the word buffer is RAM-only and short-lived; logs never contain
 typed words (they are redacted at compile time in release builds);
-there is **exactly one network call** in the whole app — the update
-check — it sends no identifier, the manifest URL is printed in
-Settings so you can verify it, and one checkbox turns it off. Zero
-telemetry, and the TLS stack is only linked into the updater crate —
-grep the code.
+and the app makes **exactly one network call of its own** — the update
+check, which sends no identifier, whose URL is printed in Settings so
+you can verify it, and which one checkbox turns off. Zero telemetry.
+The optional AI detector is the only other thing that can open a
+socket, and it stays inert until you name an endpoint yourself.
 
 ### Why does my OS warn me during installation?
 
@@ -33,24 +33,30 @@ Yes — via evdev/uinput. Layout switching works on Hyprland, KDE
 Plasma, GNOME and sway; labwc — and with it Budgie's and Xfce's
 Wayland sessions — is not supported. A one-time setup script grants
 device access, and [[Linux-Setup]] has the full table. Extras are
-compositor-dependent: the tooltip needs layer-shell or XWayland,
-per-app features need the focus tracker (Hyprland/X11/Windows).
+compositor-dependent: the tooltip needs layer-shell or XWayland, and
+per-app features need the focus tracker (complete on Windows, macOS,
+Hyprland and X11; on other Wayland it answers only for apps with an
+accessibility bridge).
 
 ### What languages are supported?
 
-Bundled: English, Ukrainian, Russian, German, Spanish, French — and
-any language you add yourself as a data file, no rebuild needed:
-[[Adding-a-Language]].
+Fifteen ship with the app: English, Ukrainian, Russian, German,
+Spanish, French, Polish, Czech, Greek, Hebrew, Turkish, Bulgarian,
+Italian and both Portuguese variants. PolterType loads only the ones
+your OS has enabled. Anything else you add yourself as a data file, no
+rebuild needed: [[Adding-a-Language]].
 
 ### How do updates work?
 
-A daily check against GitHub Releases, checksum-verified download,
-staged install that only applies when you quit or click "Restart to
-update" — never mid-typing. It is not telemetry, and `[updates]
-enabled = false` switches all of it off. The download is
-checksum-verified, **not signed** — an honest distinction the README
-explains, and manifest signing is tracked in
-[#9](https://github.com/Just-Code-NET/PolterType/issues/9).
+A daily check against GitHub Releases, a checksum-verified download,
+and a staged install that only applies when you quit or click "Restart
+to update" — never mid-typing. It is not telemetry, and `[updates]
+enabled = false` switches all of it off. The release manifest carries
+a detached ed25519 signature, checked against a key compiled into the
+app before any URL in it is read; since 0.17.2 an unsigned manifest is
+refused rather than warned about. The **installers** are a separate
+matter and are still unsigned — that is what Gatekeeper and
+SmartScreen warn about.
 
 ### Punto Switcher used to do this — how is PolterType different?
 

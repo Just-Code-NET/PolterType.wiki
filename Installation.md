@@ -27,9 +27,10 @@ in-app updater polls — you never download that one by hand).
 4. Grant **Accessibility** and **Input Monitoring** when macOS asks —
    details in [[macOS-Setup]].
 
-Validated on real hardware on macOS 15 (Intel); Apple Silicon runs the
-same universal binary but has not been validated end-to-end yet —
-[reports welcome](https://github.com/Just-Code-NET/PolterType/issues/3).
+Validated on real hardware: macOS 15 on Intel, and macOS 26 on Apple
+Silicon (M1 Pro) at 0.19.0 — first launch, corrections, the
+force-switch hotkey and the self-update
+([#3](https://github.com/Just-Code-NET/PolterType/issues/3)).
 
 ## Linux (x86_64 and aarch64)
 

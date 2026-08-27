@@ -38,20 +38,23 @@ dictionary detector has a stronger signal.
 
 ## Corrections come out scrambled when I type fast
 
-The key gate (holding your keystrokes back during a correction) exists
-on **Linux/evdev only**, and stands down behind input remappers like
-keyd — elsewhere a keystroke can still land inside a correction.
-Windows/macOS equivalents are tracked in
-[#7](https://github.com/Just-Code-NET/PolterType/issues/7) and
-[#8](https://github.com/Just-Code-NET/PolterType/issues/8).
+The key gate holds your keystrokes back for the length of a correction
+and types them out behind it. On Linux/evdev it is **on by default** —
+except behind an input remapper like keyd, where it stands down. On
+Windows and macOS it exists and is **off by default**, because holding
+adds a noticeable delay after every correction: set
+`POLTERTYPE_HOLD_KEYS=1` in the environment if you type fast enough to
+hit the race ([#7](https://github.com/Just-Code-NET/PolterType/issues/7),
+[#8](https://github.com/Just-Code-NET/PolterType/issues/8)).
 
 ## The suggestions tooltip never appears
 
-Linux only ([#6](https://github.com/Just-Code-NET/PolterType/issues/6)):
-it needs layer-shell (wlroots, KWin) or X11, which includes XWayland
-under GNOME. macOS and Windows have no backend — the accept chord
-still works. Apps started before PolterType may need a restart for
-caret anchoring (AT-SPI activates on launch).
+On Linux it needs layer-shell (wlroots, KWin) or X11 — which includes
+XWayland under GNOME. A Wayland session with neither is the remaining
+gap ([#6](https://github.com/Just-Code-NET/PolterType/issues/6)); the
+keyboard accept chord still works there. Windows (0.11.0) and macOS
+(0.15.0) have their own backends. Apps started before PolterType may
+need a restart for caret anchoring (AT-SPI activates on launch).
 
 ## It doesn't start when I log in
 
