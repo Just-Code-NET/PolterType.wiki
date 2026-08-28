@@ -36,6 +36,21 @@ protects `kubectl` and surnames). Your options: the force-switch
 hotkey, or adding the intended word to your wordlist overlay so the
 dictionary detector has a stronger signal.
 
+## Nothing happens while I hold the force-switch key (0.25.1+)
+
+By design, and it is the release that acts, not the press. Nothing can
+be typed underneath a key you are holding: on X11 the shortcut keeps
+the keyboard to itself until you let go, and on Wayland the modifier
+release PolterType sends is discarded — it comes from a virtual
+keyboard that never pressed the key — so the correction would arrive
+as `Ctrl+H`, `Ctrl+G`, `Ctrl+B` instead of a word
+([#44](https://github.com/Just-Code-NET/PolterType/issues/44)).
+
+So the correction waits for the key to come up. Let go and it happens.
+Hold for longer than five seconds and it is dropped entirely, leaving
+the word exactly as you typed it — press again once your hand is off
+the key.
+
 ## Corrections come out scrambled when I type fast
 
 The key gate holds your keystrokes back for the length of a correction

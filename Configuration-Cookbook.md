@@ -167,6 +167,12 @@ all that is left on it:
 `Shift`+Caps Lock is deliberately **not** matched, so you keep a way to
 latch the lock when you actually want it.
 
+The Hotkeys pane's *Rebind* captures the key too, and the order above
+is the right one: neutralise the lock first, then rebind. Before
+0.25.1 that order was the one that did not work — taking the lock off
+the key is what leaves it with no name for the pane to match on, so
+the pane recognised it only until you did what it asked.
+
 ### Punctuation keys (0.25.0+)
 
 Backtick, brackets, semicolon, quote, comma, period, slash and
