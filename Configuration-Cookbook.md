@@ -137,6 +137,45 @@ half a second and nothing happens.
 
 A *single* modifier on its own is not offered. PolterType does not see
 mouse buttons on Windows and macOS, so a bare `Shift` binding would
-fire on every Shift+click. Caps Lock is out for a related reason: it is
-observed rather than consumed, so binding it would flip the lock as
-well as switch the word.
+fire on every Shift+click.
+
+### Caps Lock (0.25.0+)
+
+The other Punto Switcher gesture, and the one thing you have to do to
+your keyboard first:
+
+```toml
+[hotkeys]
+manual_switch_last = "CapsLock"
+```
+
+PolterType watches keys and never swallows them, so the key still
+latches the lock — and a latched lock makes the corrected word come
+back in CAPITALS, because the replay is scancodes and the system
+applies the lock to them. Take the lock off the key and the binding is
+all that is left on it:
+
+| Where | How |
+|---|---|
+| X11 | `setxkbmap -option caps:none` (add it to your session start-up) |
+| GNOME / Cinnamon / Budgie | `gsettings set org.gnome.desktop.input-sources xkb-options "['caps:none']"` |
+| KDE | System Settings → Keyboard → Advanced → *Caps Lock behavior* → **Caps Lock is disabled** |
+| sway / labwc / Hyprland | `xkb_options = caps:none` in the compositor's own input config |
+| keyd, InputActions, … | whatever your remapper calls "make this key do nothing" |
+| Windows / macOS | remap it with your usual tool — the binding takes the same key-stream path there, but has only been measured on Linux so far |
+
+`Shift`+Caps Lock is deliberately **not** matched, so you keep a way to
+latch the lock when you actually want it.
+
+### Punctuation keys (0.25.0+)
+
+Backtick, brackets, semicolon, quote, comma, period, slash and
+backslash can carry a hotkey — `Ctrl+Backquote`, `Ctrl+Slash` and so
+on. Before 0.25.0 they were accepted by the settings pane and then
+answered to nothing on the Wayland and evdev backends, where
+PolterType matches chords itself. Write them by name:
+
+```toml
+[hotkeys]
+manual_switch_last = "Ctrl+Backquote"
+```
