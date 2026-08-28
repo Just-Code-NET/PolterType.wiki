@@ -10,7 +10,33 @@ and the app makes **exactly one network call of its own** — the update
 check, which sends no identifier, whose URL is printed in Settings so
 you can verify it, and which one checkbox turns off. Zero telemetry.
 The optional AI detector is the only other thing that can open a
-socket, and it stays inert until you name an endpoint yourself.
+socket, and it stays inert until you name an endpoint yourself. Since
+0.24.0 there is one setting that reaches further than the keyboard —
+selection conversion reads your clipboard — and it is off until you
+turn it on; see below.
+
+### Can it fix text I have already typed?
+
+Yes, since 0.24.0, and it is **off by default**. Tick *Also convert
+selected text* on the Hotkeys pane (`[selection] enabled = true`) and
+the force-switch key will also convert whatever you have selected — a
+whole sentence in the wrong layout, or a word the detector left alone.
+
+It looks at the selection only when there is no just-typed word to fix,
+so the usual gesture is unchanged and no copy is sent on a normal
+force-switch. Reading a selection means copying it, which is why the
+setting exists at all: that is a longer reach than the rest of the app
+has, and nobody should acquire it by upgrading. Your clipboard is put
+back afterwards.
+
+The toggle greys itself out where the session cannot do it, with the
+reason in place of the setting — it probes rather than consulting a
+list of desktop names. Today that means **GNOME and Cinnamon on
+Wayland**, which give a windowless app no way to read the clipboard
+without taking keyboard focus, and macOS, where the app cannot yet
+press the copy shortcut. Two limits everywhere else: a clipboard
+holding an image or files is replaced rather than restored, and nothing
+distinguishes a password field.
 
 ### Why does my OS warn me during installation?
 

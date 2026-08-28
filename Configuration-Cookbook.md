@@ -90,6 +90,20 @@ enabled = false   # never check, never download; also deletes anything staged
 enabled = false   # or tune timeout / candidate count — see the Suggestions pane
 ```
 
+### Convert a selection with the same key (0.24.0+)
+
+```toml
+[selection]
+enabled = true   # off by default
+```
+
+The force-switch key then also converts selected text — but only when
+there is no just-typed word to fix, so nothing changes about the usual
+gesture. Reading the selection means copying it; your clipboard is
+restored afterwards. The Hotkeys pane greys the toggle out where the
+session cannot do it at all (GNOME and Cinnamon on Wayland, macOS) and
+says why.
+
 ## Hotkeys (defaults)
 
 | Chord | Action |
