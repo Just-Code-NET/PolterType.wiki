@@ -4,7 +4,11 @@
 
 1. **Paused?** Check the tray menu — `Ctrl+Shift+Space`
    (`Ctrl+Shift+P` on macOS) toggles pause, and it is easy to hit by
-   accident.
+   accident. Since v0.25.2 the state is remembered, so an app you
+   paused last week comes back paused: the icon is grey with a pause
+   mark, the menu says **▶ Resume auto-switch**, and the log says
+   `auto-switch starts off` at startup. `[general].paused` in
+   `config.toml` is the same switch.
 2. **Something didn't come up?** A **⚠ …unavailable — Setup…** entry
    at the top of the tray menu says which half: *Keyboard hooks* means
    nothing is being read — on Linux that is almost always evdev

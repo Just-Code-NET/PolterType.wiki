@@ -11,8 +11,12 @@ Two ways to configure, always in sync:
    - macOS: `~/Library/Application Support/dev.opensource.poltertype/config.toml`
    - Linux: `~/.config/poltertype/config.toml`
 
-Edits apply **without a restart**: closing the Settings window (or
-tray → "Reload Settings" after hand-edits) picks everything up.
+Edits apply **without a restart**. Since v0.25.2 the file itself is
+watched, so a hotkey rebound and saved takes effect while the Settings
+window is still open, and a chord typed straight into the file takes
+effect the moment you save it. Closing the Settings window additionally
+picks up wordlists and profile overlays; tray → "Reload Settings" does
+the same on demand.
 
 ## Recipes
 
