@@ -72,6 +72,18 @@ Italian and both Portuguese variants. PolterType loads only the ones
 your OS has enabled. Anything else you add yourself as a data file, no
 rebuild needed: [[Adding-a-Language]].
 
+### Can I have the interface in my own language?
+
+That is a separate list from the layouts above. The settings window,
+the tray menu, the notifications and the suggestion tooltip ship in
+English, German, Spanish, French and Ukrainian — pick one under
+Settings → General → Appearance and it applies straight away, without
+restarting the app. Anything else is one TOML file and no rebuild:
+[docs/TRANSLATING_THE_UI.md](https://github.com/Just-Code-NET/PolterType/blob/main/docs/TRANSLATING_THE_UI.md)
+walks through it, and a file you drop into
+`<config-dir>/poltertype/i18n/` is offered in the picker beside the
+shipped ones.
+
 ### How do updates work?
 
 A daily check against GitHub Releases, a checksum-verified download,
