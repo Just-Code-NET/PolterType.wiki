@@ -75,6 +75,27 @@ keyboard accept chord still works there. Windows (0.11.0) and macOS
 (0.15.0) have their own backends. Apps started before PolterType may
 need a restart for caret anchoring (AT-SPI activates on launch).
 
+## Accepting a suggestion leaves a stray character, or eats a space
+
+Up to 0.36.5 a word accepted with `Ctrl+Shift+<digit>` took the space
+before it with it (`Hello wrold` → `Helloworld`,
+[#77](https://github.com/Just-Code-NET/PolterType/issues/77)); 0.37.0
+fixes that. Since then, on Windows and X11 the accept chord is kept from
+the application while the tooltip is up, so the word is replaced
+exactly whatever the app does with the chord. On Wayland it cannot be
+kept, and an application that *types* something for `Ctrl+Shift+1` —
+xterm types `!` — is left with one stray character before the word.
+Clicking the suggestion, or `F1`–`F9`/arrows where they are available,
+avoids it.
+
+## F1–F9 or the arrow keys do nothing in the tooltip
+
+Check the Suggestions pane: on Wayland, and on macOS without
+`[engine] hold_keys`, PolterType cannot keep those keys from the
+application, says so there, and falls back to `Ctrl+Shift+<digit>`. On
+X11 a key another program already grabs — a desktop that binds bare
+`F1` to its help — stays that program's.
+
 ## It doesn't start when I log in
 
 Check what the toggle actually installed — on Linux it is a systemd

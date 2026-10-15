@@ -94,6 +94,40 @@ enabled = false   # never check, never download; also deletes anything staged
 enabled = false   # or tune timeout / candidate count — see the Suggestions pane
 ```
 
+### Accept suggestions with F1–F9 or the arrow keys (0.37.0+)
+
+```toml
+[suggestions]
+accept_keys = "function_keys"   # F1..F9 instead of Ctrl+Shift+<digit>
+navigation  = "arrows"          # Down/Up highlight a row, Enter applies, Esc closes
+```
+
+For desktops that already own the modifier+digit chords (Cinnamon binds
+`Meta+1`…). While the tooltip is up those keys go to PolterType alone,
+so `F5` does not reload a page and `Enter` does not send a message; the
+rest of the time they are the application's. That needs a listener
+able to keep a key back: Windows and X11 have one, macOS only with
+`[engine] hold_keys` on, Wayland none — there the Suggestions pane says
+so and `Ctrl+Shift+<digit>` stays in force. Arrows are off by default
+because, while the tooltip is up, `Up` and `Down` do not move the text
+cursor.
+
+### Make the tooltip larger, or put it elsewhere in the window (0.37.0+)
+
+```toml
+[suggestions]
+scale_percent = 150             # 50..300, on top of the desktop's own scaling
+caret_anchor  = false           # always use the spot below, never the text cursor
+window_anchor = "top_right"     # one of nine: top_left … bottom_right
+window_margin = 16              # px from the edges that spot touches
+```
+
+On X11 the tooltip follows `Xft.dpi` by itself since 0.37.0, so a
+desktop scaled to 200% already doubles it. The window spot needs to
+know where the window is: Windows, macOS, Hyprland and X11 say; GNOME
+and KDE on Wayland do not, and there the tooltip stays at the bottom of
+the screen.
+
 ### Convert a selection with the same key (0.24.0+)
 
 ```toml
