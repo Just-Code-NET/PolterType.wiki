@@ -66,8 +66,8 @@ accessibility bridge).
 
 ### What languages are supported?
 
-Fifteen ship with the app: English, Ukrainian, Russian, German,
-Spanish, French, Polish, Czech, Greek, Hebrew, Turkish, Bulgarian,
+Sixteen ship with the app: English, Ukrainian, Russian, German,
+Spanish, French, Polish, Czech, Greek, Hebrew, Arabic, Turkish, Bulgarian,
 Italian and both Portuguese variants. PolterType loads only the ones
 your OS has enabled. Anything else you add yourself as a data file, no
 rebuild needed: [[Adding-a-Language]].
