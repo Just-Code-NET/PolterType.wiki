@@ -2,9 +2,12 @@
 
 Two ways to configure, always in sync:
 
-1. **Tray → "Settings…"** — a native GUI with ten panes: Setup,
-   Languages, Hotkeys, Commands, Wordlists, General, Exceptions,
-   Suggestions, Plugins, About.
+1. **Tray → "Settings…"** — a native GUI with ten panes: General,
+   Languages, Hotkeys, Suggestions, Commands, Wordlists, Exceptions,
+   Plugins, Setup, About. It opens on what most people change; the
+   **Expert** switch at the foot of the sidebar (since v0.40.0) shows
+   the rest — timings, thresholds, folders, the Wordlists pane and a
+   plug-in's advanced rows. A plug-in's settings have a search box.
 2. **Tray → "Edit config.toml…"** — the raw file, for anything the GUI
    doesn't expose yet:
    - Windows: `%APPDATA%\opensource\poltertype\config\config.toml`
@@ -73,8 +76,8 @@ apps    = ["Code.exe"]   # optional per-app scoping
 
 ### Teach it your vocabulary
 
-Easiest: **Settings → Wordlists** — pick a layout, one word per line,
-Save. Or drop files into `<config-dir>/poltertype/wordlists/`
+Easiest: **Settings → Wordlists** (turn on **Expert** at the foot of
+the sidebar to see it) — pick a layout, one word per line, Save. Or drop files into `<config-dir>/poltertype/wordlists/`
 (`en-US` → `en_us.txt`). The tooltip's **Add to dictionary** row does
 the same thing one word at a time. Per-app overlay profiles are
 documented in
