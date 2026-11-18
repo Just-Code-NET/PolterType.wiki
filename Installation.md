@@ -34,10 +34,10 @@ force-switch hotkey and the self-update
 
 ## Linux (x86_64 and aarch64)
 
-1. Download `poltertype-<ver>-x86_64.AppImage`, or
-   `poltertype-<ver>-aarch64.AppImage` for ARM64 (Raspberry Pi 5,
-   Asahi, ARM laptops and servers — built natively, not
-   cross-compiled).
+1. Download the `.AppImage` for your architecture:
+   * `poltertype-<ver>-x86_64.AppImage` for standard Linux distributions (Ubuntu 24.04+, Debian 13+, CachyOS, Fedora, Arch; GLIBC 2.39+) and older CPUs (Intel 2nd/3rd gen+).
+   * `poltertype-<ver>-x86_64-glibc2.43.AppImage` for modern systems with GLIBC 2.43+ (Ubuntu 26.04+).
+   * `poltertype-<ver>-aarch64.AppImage` for ARM64 (Raspberry Pi 5, Asahi, ARM laptops and servers — built natively, not cross-compiled).
 2. `chmod +x` and run. Per-user, no system install.
 3. **Wayland needs a one-time setup script** (evdev/uinput access);
    X11 needs nothing at all — see [[Linux-Setup]].

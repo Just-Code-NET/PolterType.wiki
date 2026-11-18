@@ -1,9 +1,9 @@
 # Adding a language
 
 PolterType is data-driven: **a language is one TOML file (the layout)
-plus a wordlist (the dictionary)** — no Rust required. Sixteen ship
-with the app: EN · UK · RU · DE · ES · FR · PL · CS · EL · HE · TR ·
-BG · IT · PT-PT · PT-BR.
+plus a wordlist (the dictionary)** — no Rust required. Seventeen ship
+with the app: EN (US & UK) · UK · RU · DE · ES · FR · PL · CS · EL ·
+HE · TR · BG · IT · PT-PT · PT-BR · AR.
 
 The full walkthrough lives in
 [docs/ADDING_A_LANGUAGE.md](https://github.com/Just-Code-NET/PolterType/blob/main/docs/ADDING_A_LANGUAGE.md);
