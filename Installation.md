@@ -2,7 +2,7 @@
 
 Builds are published on the
 [Releases page](https://github.com/Just-Code-NET/PolterType/releases).
-Each release ships four installers (plus `latest.json`, which the
+Each release ships five installers (plus `latest.json`, which the
 in-app updater polls — you never download that one by hand).
 
 > **The installers are currently unsigned.** That is why Windows
