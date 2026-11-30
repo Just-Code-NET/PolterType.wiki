@@ -66,6 +66,15 @@ adds a noticeable delay after every correction: set
 hit the race ([#7](https://github.com/Just-Code-NET/PolterType/issues/7),
 [#8](https://github.com/Just-Code-NET/PolterType/issues/8)).
 
+## A word typed the moment a window opens stays half-switched (0.41.2+)
+
+With a keyboard layout kept per window (a Hyprland script, Plasma,
+Windows), the layout often moves a moment *after* a new window takes
+focus, so the first letters of a word land in one layout and the rest
+in the other, and the detector sees a fine word. Since v0.41.2 PolterType types such a word again
+in the layout that is active. On 0.41.1 and earlier, rub it out and
+type it again — by then the layout has settled.
+
 ## The suggestions tooltip never appears
 
 On Linux it needs layer-shell (wlroots, KWin) or X11 — which includes
