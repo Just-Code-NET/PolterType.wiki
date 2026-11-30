@@ -66,7 +66,7 @@ accessibility bridge).
 
 ### What languages are supported?
 
-Sixteen ship with the app: English, Ukrainian, Russian, German,
+Seventeen ship with the app: English (US & UK), Ukrainian, Russian, German,
 Spanish, French, Polish, Czech, Greek, Hebrew, Arabic, Turkish, Bulgarian,
 Italian and both Portuguese variants. PolterType loads only the ones
 your OS has enabled. Anything else you add yourself as a data file, no
@@ -105,5 +105,4 @@ in the [README](https://github.com/Just-Code-NET/PolterType#platforms).
 
 Since 0.21.0 the fix gesture can be the one your hands already know:
 bind the force-switch to `Shift+Shift` (two taps) or to two modifiers
-held together — see [[Configuration-Cookbook]]. Converting a *selection*
-is not implemented yet.
+held together — see [[Configuration-Cookbook]].
