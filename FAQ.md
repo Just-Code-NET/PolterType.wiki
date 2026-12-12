@@ -82,7 +82,7 @@ needed: [[Adding-a-Language]].
 
 So the installers stay small and behave the same on Windows, macOS and
 Linux. On start the app fetches the dictionaries your system's keyboards
-lack (about 1–3 MB each) from its own version's GitHub release and checks
+lack (usually under 5 MB each; Turkish, the largest, is about 19 MB) from its own version's GitHub release and checks
 them against a signed index. Any other language is one **Download** away in
 Settings → Languages; **Remove** takes one away and it stays removed. With
 automatic updates switched off nothing is fetched by itself: Languages
