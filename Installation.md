@@ -48,6 +48,14 @@ force-switch hotkey and the self-update
 > One setting fixes it, and the setup script writes it for you: see
 > [[Linux-Setup]].
 
+## Language dictionaries
+
+The installers carry every keyboard layout and the English dictionary
+(0.42.0+). Dictionaries for the other keyboards your system has enabled are
+downloaded on first start, without a restart; the rest are in Settings →
+Languages. Updating from an older version works the same way: the
+dictionaries it used to bundle are fetched again for your keyboards.
+
 ## Staying up to date
 
 You install once. From then on PolterType checks GitHub for new
@@ -55,7 +63,8 @@ releases daily, downloads your platform's installer in the background,
 verifies its SHA-256, and **waits** — the swap happens when you quit
 or click **⟳ Restart to update** in the tray. It sends no account, no
 identifier, nothing about you or your typing; one checkbox on the
-Settings → General pane turns the whole mechanism off. Full details
+Settings → General pane turns the whole mechanism off, and with it the
+automatic dictionary download. Full details
 and caveats in the
 [README](https://github.com/Just-Code-NET/PolterType/blob/main/README.md#staying-up-to-date).
 

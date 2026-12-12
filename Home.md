@@ -9,8 +9,9 @@ that haunts your keyboard.
 
 - **Free & open source** — MIT, pure Rust, no WebView.
 - **Private by construction** — zero telemetry; typed words never
-  reach the logs; exactly one network call exists (the update check)
-  and one checkbox turns it off.
+  reach the logs; the only network calls are plain downloads from this
+  project's GitHub releases (updates and dictionaries), and one checkbox
+  stops everything the app fetches by itself.
 - **Works where others don't** — Windows, macOS, and Linux on both
   Wayland and X11.
 

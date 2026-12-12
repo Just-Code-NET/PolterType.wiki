@@ -1,9 +1,8 @@
 # Adding a language
 
 PolterType is data-driven: **a language is one TOML file (the layout)
-plus a wordlist (the dictionary)** — no Rust required. Seventeen ship
-with the app: EN (US & UK) · UK · RU · DE · ES · FR · PL · CS · EL ·
-HE · TR · BG · IT · PT-PT · PT-BR · AR.
+plus a wordlist (the dictionary)** — no Rust required. 63 layouts ship
+with the app (0.42.0+); check Settings → Languages before adding one.
 
 The full walkthrough lives in
 [docs/ADDING_A_LANGUAGE.md](https://github.com/Just-Code-NET/PolterType/blob/main/docs/ADDING_A_LANGUAGE.md);
@@ -39,7 +38,8 @@ detector ignores scancodes you don't list.
 
 ## Upstream it
 
-Open a PR with the TOML + wordlist under `data/`, or start from the
+Open a PR with the TOML, a row in `data/languages.toml` and the dictionary
+source, or start from the
 [new-language issue template](https://github.com/Just-Code-NET/PolterType/issues/new/choose)
 and we'll walk you through it. The claim-a-language tracking issue is
 [#2](https://github.com/Just-Code-NET/PolterType/issues/2).

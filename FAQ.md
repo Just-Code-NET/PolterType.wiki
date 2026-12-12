@@ -6,9 +6,11 @@ PolterType has to see keystrokes to do its job — that is the category.
 What makes it trustworthy is verifiable: it is fully open source
 (MIT); the word buffer is RAM-only and short-lived; logs never contain
 typed words (they are redacted at compile time in release builds);
-and the app makes **exactly one network call of its own** — the update
-check, which sends no identifier, whose URL is printed in Settings so
-you can verify it, and which one checkbox turns off. Zero telemetry.
+and the only things the app fetches are plain downloads from this
+project's GitHub releases: the update check and language dictionaries.
+Neither sends an identifier or anything you typed, and one checkbox
+(automatic updates, Settings → General) stops everything it does on the
+network by itself. Zero telemetry.
 The optional AI detector is the only other thing that can open a
 socket, and it stays inert until you name an endpoint yourself. Since
 0.24.0 there is one setting that reaches further than the keyboard —
@@ -66,11 +68,33 @@ accessibility bridge).
 
 ### What languages are supported?
 
-Seventeen ship with the app: English (US & UK), Ukrainian, Russian, German,
-Spanish, French, Polish, Czech, Greek, Hebrew, Arabic, Turkish, Bulgarian,
-Italian and both Portuguese variants. PolterType loads only the ones
-your OS has enabled. Anything else you add yourself as a data file, no
-rebuild needed: [[Adding-a-Language]].
+Since 0.42.0, 63 keyboard layouts ship with the app — Europe, the
+Americas, Africa and parts of Asia; the full list is in Settings →
+Languages. PolterType loads only the ones your OS has enabled. English
+comes with its dictionary; the others are downloaded, see the next
+question. A few dictionaries are word lists counted from a corpus rather
+than full inflecting dictionaries (Maltese, Amharic, Zulu, Finnish, Kazakh
+and, in part, Hungarian, Galician, Basque, Mongolian), so they recognise
+fewer forms. Anything else you add yourself as a data file, no rebuild
+needed: [[Adding-a-Language]].
+
+### Why does it download dictionaries?
+
+So the installers stay small and behave the same on Windows, macOS and
+Linux. On start the app fetches the dictionaries your system's keyboards
+lack (about 1–3 MB each) from its own version's GitHub release and checks
+them against a signed index. Any other language is one **Download** away in
+Settings → Languages; **Remove** takes one away and it stays removed. With
+automatic updates switched off nothing is fetched by itself: Languages
+opens once and you press the button.
+
+### I sent the line before noticing the layout
+
+Turn on **Settings → General → Enter protection** (0.42.0+, off by
+default): an Enter pressed while the last word reads as the wrong layout is
+kept back, and the word is offered or fixed first. Press Enter again to
+send the line as it stands. It works on Windows and X11 (and on macOS with
+`[engine] hold_keys`), not on Wayland.
 
 ### Can I have the interface in my own language?
 

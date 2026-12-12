@@ -75,6 +75,18 @@ in the other, and the detector sees a fine word. Since v0.41.2 PolterType types 
 in the layout that is active. On 0.41.1 and earlier, rub it out and
 type it again — by then the layout has settled.
 
+## Words in one language are never corrected
+
+Look in Settings → Languages. "No dictionary yet" means it has not arrived:
+press **Download**. The app retries by itself after a failed start, needs
+`github.com` to be reachable, and fetches nothing by itself while automatic
+updates are off.
+
+## The first word after switching windows is ignored (up to 0.41.2)
+
+A letter or two left unfinished in the previous window kept the next word
+from being judged; retyping it worked. Fixed in 0.42.0.
+
 ## The suggestions tooltip never appears
 
 On Linux it needs layer-shell (wlroots, KWin) or X11 — which includes

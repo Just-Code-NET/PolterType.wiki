@@ -31,6 +31,13 @@ active  = ["en-US", "uk-UA"]   # empty = every layout the OS has
 ignored = ["ru-RU"]            # never switch to these
 ```
 
+### Hold Enter while the line is in the wrong layout (0.42.0+)
+
+```toml
+[engine]
+enter_guard = "ask"   # "off" (default), "ask" or "fix"
+```
+
 ### Silence PolterType in one app
 
 ```toml
